@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Shopping Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <img src="{{ url_for('static', filename='assistant.png') }}" class="assistant-img">
+    <h2>Hey 👋 I'm your Shopping Assistant</h2>
+    <button id="darkToggle">🌙</button>
+</div>
+
+<!-- CHAT BOX -->
+<div id="chat-box"></div>
+
+<!-- TYPING -->
+<div id="typing" style="display:none;">🤖 Bot is typing...</div>
+
+<!-- INPUT -->
+<div class="input-area">
+    <input type="text" id="user-input" placeholder="Ask your shopping need...">
+    <button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+const dresses = [
+    {name:"Kurti", price:1499},
+    {name:"Party Wear Dress", price:2999},
+    {name:"Casual Dress", price:1299},
+    {name:"Frock", price:1799}
+];
+
+const shoes = [
+    {name:"Sports Shoes", price:3499},
+    {name:"Heels", price:2499},
+    {name:"Sneakers", price:2999},
+    {name:"Sandals", price:1999}
+];
+
+const mobiles = [
+    {name:"iPhone", price:69999},
+    {name:"Samsung Galaxy", price:49999},
+    {name:"OnePlus", price:39999},
+    {name:"Realme", price:19999}
+];
+
+function sendMessage() {
+    let input = document.getElementById("user-input");
+    let msg = input.value.toLowerCase().trim();
+    if (!msg) return;
+
+    let chat = document.getElementById("chat-box");
+    chat.innerHTML = `<p><b>You:</b> ${msg}</p>`;
+    input.value = "";
+
+    fetch("/chat", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({message: msg})
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        let total = 0;
+
+        // 👗 DRESSES
+        if (msg.includes("dress")) {
+            chat.innerHTML += `<h3>👗 Best Dresses</h3><ul>`;
+            dresses.forEach(d => {
+                total += d.price;
+                chat.innerHTML += `<li>${d.name} – ₹${d.price}</li>`;
+            });
+            chat.innerHTML += `</ul>`;
+        }
+
+        // 👟 SHOES
+        if (msg.includes("shoe")) {
+            chat.innerHTML += `<h3>👟 Shoes Collection</h3><ul>`;
+            shoes.forEach(s => {
+                total += s.price;
+                chat.innerHTML += `<li>${s.name} – ₹${s.price}</li>`;
+            });
+            chat.innerHTML += `</ul>`;
+        }
+
+        // 📱 MOBILES
+        if (msg.includes("mobile") || msg.includes("phone")) {
+            chat.innerHTML += `<h3>📱 Mobile Phones</h3><ul>`;
+            mobiles.forEach(m => {
+                total += m.price;
+                chat.innerHTML += `<li>${m.name} – ₹${m.price}</li>`;
+            });
+            chat.innerHTML += `</ul>`;
+        }
+
+        // 💰 FULL OUTFIT COST (DRESS + SHOES ONLY)
+        if (msg.includes("full outfit")) {
+            let outfitTotal = 0;
+            dresses.forEach(d => outfitTotal += d.price);
+            shoes.forEach(s => outfitTotal += s.price);
+
+            chat.innerHTML += `<h3>💰 Full Outfit Cost: ₹${outfitTotal}</h3>`;
+        }
+
+        chat.innerHTML += `<pre><b>Bot:</b> ${data.reply}</pre>`;
+    });
+}
+</script>
+
+</body>
+</html>

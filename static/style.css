@@ -1,0 +1,108 @@
+body {
+    font-family: "Segoe UI", Arial;
+    background: linear-gradient(135deg, #fdfbfb, #ebedee);
+    padding: 20px;
+    transition: 0.4s;
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* ASSISTANT IMAGE */
+.assistant-img {
+    width: 60px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+/* CHAT BOX */
+#chat-box {
+    background: white;
+    padding: 15px;
+    height: 320px;
+    overflow-y: auto;
+    margin: 15px 0;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* MESSAGE */
+p {
+    background: #e3f2fd;
+    padding: 8px 12px;
+    border-radius: 10px;
+    width: fit-content;
+}
+
+/* BOT */
+pre {
+    background: #f1f8e9;
+    padding: 10px;
+    border-radius: 10px;
+    white-space: pre-wrap;
+}
+
+/* TYPING */
+#typing {
+    font-style: italic;
+    color: gray;
+}
+
+/* INPUT */
+.input-area {
+    display: flex;
+    gap: 10px;
+}
+
+input {
+    flex: 1;
+    padding: 12px;
+    border-radius: 25px;
+    border: 1px solid #ccc;
+}
+
+/* BUTTON */
+button {
+    padding: 12px 20px;
+    border-radius: 25px;
+    border: none;
+    background: linear-gradient(135deg, #4caf50, #2e7d32);
+    color: white;
+    cursor: pointer;
+}
+
+/* PRODUCT CARD */
+.card {
+    display: inline-block;
+    width: 150px;
+    background: #fff;
+    padding: 10px;
+    margin: 10px;
+    border-radius: 12px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* DARK MODE */
+.dark {
+    background: #121212;
+    color: white;
+}
+
+.dark #chat-box {
+    background: #1e1e1e;
+}
