@@ -9,7 +9,6 @@ st.caption("Smart shopping with AI recommendations ✨")
 
 # ------------------ DARK MODE ------------------
 dark_mode = st.toggle("🌙 Dark Mode")
-
 if dark_mode:
     st.markdown("""
         <style>
